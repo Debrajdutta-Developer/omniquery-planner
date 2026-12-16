@@ -1,5 +1,15 @@
 # OmniQuery Planner
 
+OmniQuery Planner is an educational Java 21 query-optimization prototype. It models a limited SQL-to-relational-plan workflow and demonstrates heuristic statistics, rewrite rules, memoized alternatives, and physical-plan selection.
+
+## Scope and limitations
+
+- This repository is a planner experiment, not a complete SQL database or query-execution engine.
+- Statistics and cost estimates are simplified heuristics, not calibrated production workload estimates.
+- The presence of optimizer abstractions does not establish full Cascades/Volcano equivalence, semantic soundness for arbitrary SQL, or optimal plans.
+- Validate supported syntax and rewrite behavior using the implementation and tests before relying on generated plans.
+
+
 ## Overview
 OmniQuery Planner is a zero-dependency relational query optimizer written in Java 21, designed specifically for database systems engineers and compiler researchers. Traditional database cost-based optimizers hide their search space exploration and rewrite heuristics inside monolithic commercial codebases, making it impossible to inspect how relational algebra trees are transformed into execution graphs or how join-order dynamic programming behaves under different cardinality estimators. OmniQuery Planner exposes this inner lifecycle entirely through clean, inspectable data structures, offering a Volcano/Cascades-style equivalence-class rule engine, a memoized search space container, a dynamic cost estimator, and a deterministic verification harness.
 
